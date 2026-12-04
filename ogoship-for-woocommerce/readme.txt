@@ -4,7 +4,7 @@ Tags: ogoship, fulfillment, 3PL, logistics, shipment tracking
 Requires at least: 6.5
 Tested up to: 7.1.4
 Requires PHP: 8.1
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -104,6 +104,10 @@ The service is provided by OGOship: [privacy policy](https://ogoship.com/privacy
 
 == Changelog ==
 
+= 1.1.3 =
+* Listing: how to move from the old plugin (connect the store first), and captions for the pickup point, OGOship page and shipping method screenshots.
+* Tested with WooCommerce 11.2.2.
+
 = 1.1.2 =
 * Moving from the old plugin: the button that deactivates it appears once the store is connected, because the old plugin sends the orders until then.
 
@@ -121,6 +125,9 @@ The service is provided by OGOship: [privacy policy](https://ogoship.com/privacy
 * Removed order sending, stock updating and product export. OGOship does all of this directly now.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+No code changes: updated description and tested with WooCommerce 11.2.2.
 
 = 1.1.2 =
 Moving from the old plugin: connect your store before deactivating it.
