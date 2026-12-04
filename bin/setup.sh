@@ -26,7 +26,10 @@ set -a; source .env; set +a
 # is_ssl() is true, and OGOship uses nothing else. See .docker/Caddyfile.
 WP_URL="https://localhost:${WP_PORT:-8443}"
 
-wp() { docker compose exec -T wpcli wp --path=/var/www/html "$@"; }
+# --context=cli: since WP-CLI 3.0, plugin commands load wp-admin, where a
+# freshly installed WooCommerce redirects to its setup wizard. WP-CLI then
+# stops without running the command and still exits 0.
+wp() { docker compose exec -T wpcli wp --path=/var/www/html --context=cli "$@"; }
 
 # Fail with a useful message rather than Docker's "port is already allocated".
 # A port held by this stack's own containers is fine -- setup.sh is re-runnable.
@@ -152,6 +155,10 @@ wp wc hpos enable --with-sync --ignore-plugin-compatibility --user=1 >/dev/null 
 
 echo "==> Activating the OGOship plugin"
 wp plugin activate ogoship-for-woocommerce >/dev/null
+if ! wp plugin is-active ogoship-for-woocommerce; then
+	echo "The OGOship plugin did not activate." >&2
+	exit 1
+fi
 
 echo "==> Seeding products and orders"
 wp eval-file /seed/products.php

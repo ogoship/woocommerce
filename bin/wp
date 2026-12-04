@@ -12,4 +12,4 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/../.docker"
 
-exec docker compose exec -T wpcli wp --path=/var/www/html "$@"
+exec docker compose exec -T wpcli wp --path=/var/www/html --context=cli "$@"  # see the note on wp() in setup.sh
